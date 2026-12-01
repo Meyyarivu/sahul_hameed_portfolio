@@ -15,8 +15,18 @@ export function PhoneMockup({ src = PHONE_SCREENS[1].src, alt = PHONE_SCREENS[1]
   return (
     <div className="mx-auto w-[min(58vw,220px)] rounded-[2.2rem] border border-zinc-400 bg-zinc-900 p-[7px] shadow-[0_24px_70px_-30px_rgba(15,23,42,.24)] transition-transform duration-500 hover:-translate-y-1 sm:w-[220px]">
       <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.85rem] border border-border bg-white">
-        <Image src={src} alt={alt} fill sizes="(max-width: 640px) 58vw, 220px" className="object-contain" draggable={false} priority />
-        <div className="pointer-events-none absolute left-1/2 top-2 z-10 h-5 w-[34%] -translate-x-1/2 rounded-full bg-black" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 60vw, 440px"
+          quality={100}
+          unoptimized
+          className="object-contain"
+          draggable={false}
+          priority
+        />
+        <div className="pointer-events-none absolute left-1/2 top-2 z-10 h-4 w-[32%] -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>
   );
@@ -109,12 +119,12 @@ export function PhoneShowcase() {
                 x: -dimensions.phone / 2 + position * step,
                 scale: isActive ? 1 : 0.82,
                 rotateY: isActive ? 0 : position < 0 ? 7 : -7,
-                opacity: isActive ? 1 : 0.72,
+                opacity: isActive ? 1 : 0.84,
                 zIndex: isActive ? 2 : 1,
               }}
               transition={{ type: "spring", stiffness: 230, damping: 25, mass: 0.8 }}
               className={`absolute left-1/2 top-1/2 origin-center outline-none ${isActive ? "cursor-grab focus-visible:ring-2 focus-visible:ring-blue-500" : "cursor-pointer"}`}
-              style={{ y: "-50%", transformStyle: "preserve-3d" }}
+              style={{ y: "-50%", transformStyle: isActive ? "flat" : "preserve-3d" }}
             >
               <PhoneMockup {...PHONE_SCREENS[index]} />
             </motion.div>

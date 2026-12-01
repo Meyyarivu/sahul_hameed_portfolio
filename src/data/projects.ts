@@ -4,6 +4,7 @@ export type PortfolioProject = {
   description: string;
   technologies: string[];
   category?: string;
+  platform?: string;
   sourceUrl?: string;
   sourceUrlPlaceholder?: string;
   liveUrl?: string;
@@ -23,11 +24,10 @@ export const PROJECTS: PortfolioProject[] = [
   {
     slug: "document-keeper",
     title: "Document Keeper",
-    description: "Project case study in progress. Product details, technologies, and screenshots will be added after the source is reviewed.",
+    description: "A centralized way to store, organize, and access important digital documents.",
     technologies: [],
     category: "Project case study",
-    placeholder: true,
-    status: "Coming Soon",
+    platform: "Mobile Application",
   },
   {
     slug: "rag-chatbot",

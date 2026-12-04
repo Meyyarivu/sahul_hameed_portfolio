@@ -162,6 +162,7 @@ const primaryFindings = [
   {
     title: "Finding and Accessing Documents",
     icon: Search,
+    statistic: "9/9",
     points: [
       "Documents are stored across different apps and locations.",
       "Users sometimes forget where they saved a document.",

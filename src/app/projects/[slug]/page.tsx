@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PROJECTS, getProject } from "@/data/projects";
 import { PROFILE } from "@/data/resume";
 import { DocumentKeeperCaseStudy } from "@/components/document-keeper-case-study";
+import { DocumentKeeperLandingCaseStudy } from "@/components/document-keeper-landing-case-study";
 
 export function generateStaticParams() {
   return PROJECTS.map(({ slug }) => ({ slug }));
@@ -23,6 +24,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   if (slug === "document-keeper") return <DocumentKeeperCaseStudy />;
+  if (slug === "document-keeper-landing-page") return <DocumentKeeperLandingCaseStudy />;
 
   return <main className="mx-auto max-w-3xl py-6 sm:py-12">
     <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft size={15} /> Back to projects</Link>

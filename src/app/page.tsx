@@ -6,6 +6,8 @@ import DotGrid from "@/components/DotGrid";
 import { PROFILE, SKILL_GROUPS } from "@/data/resume";
 import { PROJECTS } from "@/data/projects";
 
+const CASE_STUDY_SLUGS = new Set(["document-keeper", "document-keeper-landing-page"]);
+
 const fade = 0.05;
 
 export default function HomePage() {
@@ -81,15 +83,15 @@ export default function HomePage() {
       <section id="projects" className="scroll-mt-24">
         <SectionHeading eyebrow="Selected work" title="Projects built to learn by doing." description="A selection of AI and software projects focused on practical problems and useful applications." />
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
-          {PROJECTS.filter((project) => project.slug === "document-keeper").map((project, index) => <BlurFade key={project.slug} delay={fade * index}>
-            <article className={`glass-panel group relative flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-950/5 sm:p-7 ${project.slug === "document-keeper" ? "cursor-pointer" : ""}`}>
-              {project.slug === "document-keeper" && <Link href={`/projects/${project.slug}`} aria-label="Open Document Keeper project details" className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" />}
-              <div className={`relative z-10 flex h-full flex-col ${project.slug === "document-keeper" ? "pointer-events-none" : ""}`}>
+          {PROJECTS.filter((project) => CASE_STUDY_SLUGS.has(project.slug)).map((project, index) => <BlurFade key={project.slug} delay={fade * index}>
+            <article className={`glass-panel group relative flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-950/5 sm:p-7 ${CASE_STUDY_SLUGS.has(project.slug) ? "cursor-pointer" : ""}`}>
+              {CASE_STUDY_SLUGS.has(project.slug) && <Link href={`/projects/${project.slug}`} aria-label={`Open ${project.title} project details`} className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" />}
+              <div className={`relative z-10 flex h-full flex-col ${CASE_STUDY_SLUGS.has(project.slug) ? "pointer-events-none" : ""}`}>
               <div className="mb-6 flex items-center justify-between"><span className="font-mono text-xs text-muted-foreground">0{index + 1}</span><div className="flex flex-wrap justify-end gap-1.5"><span className="rounded-full border border-border/70 px-2.5 py-1 text-[10px] uppercase tracking-wider text-muted-foreground">{project.category ?? "AI / ML"}</span></div></div>
               <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{project.description}</p>
               <div className="mt-5 flex flex-wrap gap-1.5">{project.technologies.length ? project.technologies.map((tech) => <span key={tech} className="rounded-full bg-muted/70 px-2.5 py-1 text-[11px] text-muted-foreground">{tech}</span>) : <span className="text-xs text-muted-foreground"><span className="font-medium text-foreground/85">Platform:</span> {project.platform ?? "Mobile Application"}</span>}</div>
-              <div className={`mt-6 flex flex-wrap items-center gap-2 ${project.slug === "document-keeper" ? "pointer-events-auto" : ""}`}>
+              <div className={`mt-6 flex flex-wrap items-center gap-2 ${CASE_STUDY_SLUGS.has(project.slug) ? "pointer-events-auto" : ""}`}>
                 <Link href={`/projects/${project.slug}`} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Details <ArrowRight size={13} /></Link>
                 {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo`} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ExternalLink size={13} aria-hidden="true" /> Live Demo</a>}
               </div>

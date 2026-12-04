@@ -30,6 +30,14 @@ export const PROJECTS: PortfolioProject[] = [
     platform: "Mobile Application",
   },
   {
+    slug: "document-keeper-landing-page",
+    title: "Document Keeper – Marketing Landing Page",
+    description: "A product-focused landing page designed to introduce Document Keeper and showcase its key features.",
+    technologies: [],
+    category: "Project case study",
+    platform: "Website (Responsive)",
+  },
+  {
     slug: "rag-chatbot",
     title: "RAG Chatbot",
     description: "A Retrieval-Augmented Generation chatbot that answers questions using relevant information retrieved from documents. The project focuses on document ingestion, text chunking, embeddings, vector search, and context-grounded responses.",

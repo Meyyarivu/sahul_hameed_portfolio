@@ -375,13 +375,11 @@ function ResearchListCard({ icon: Icon, title, items }: { icon: typeof Search; t
 function PrimaryFindingCard({ title, icon: Icon, statistic, points, index }: { title: string; icon: typeof Search; statistic?: string; points: string[]; index: number }) {
   return <BlurFade inView delay={index * 0.06} yOffset={7} className="h-full">
     <article className="group h-full rounded-3xl border border-blue-200 bg-blue-50/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md hover:shadow-blue-950/5 motion-reduce:transform-none motion-reduce:transition-none dark:border-blue-900/70 dark:bg-blue-950/25 dark:hover:border-blue-800 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white text-blue-800 dark:bg-blue-950 dark:text-blue-200"><Icon size={18} aria-hidden="true" /></span>
-          <h4 className="pt-1 text-sm font-semibold leading-5 text-blue-950 dark:text-blue-100">{title}</h4>
-        </div>
-        {statistic && <p className="shrink-0 text-right"><span className="block text-lg font-semibold leading-none tracking-tight text-blue-700 dark:text-blue-300">{statistic}</span><span className="mt-1 block text-[9px] font-medium uppercase tracking-wide text-blue-700/70 dark:text-blue-300/70">Participants</span></p>}
+      <div className="flex min-h-10 items-center justify-between gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white text-blue-800 dark:bg-blue-950 dark:text-blue-200"><Icon size={18} aria-hidden="true" /></span>
+        {statistic && <p className="inline-flex shrink-0 items-baseline gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1 dark:border-blue-800 dark:bg-blue-950"><span className="text-sm font-semibold leading-none tracking-tight text-blue-700 dark:text-blue-300">{statistic}</span><span className="text-[9px] font-medium uppercase leading-none tracking-wide text-blue-700/70 dark:text-blue-300/70">Participants</span></p>}
       </div>
+      <h4 className="mt-4 text-sm font-semibold leading-5 text-blue-950 dark:text-blue-100">{title}</h4>
       <ul className="mt-5 space-y-3 border-t border-blue-200/70 pt-4 dark:border-blue-900/70">{points.map((point) => <li key={point} className="flex items-start gap-2 text-xs leading-5 text-slate-700 dark:text-slate-300"><span className="mt-2 size-1 shrink-0 rounded-full bg-blue-500" aria-hidden="true" />{point}</li>)}</ul>
     </article>
   </BlurFade>;
